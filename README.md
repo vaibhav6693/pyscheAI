@@ -1,26 +1,28 @@
-# PsycheAI
+# PsycheAI Phase-I Prototype
 
-A responsive React and FastAPI prototype for preliminary mental-health support, mood check-ins, and reflection.
+A React and FastAPI prototype for preliminary conversational support, user login, long-term memory, retrieval-grounded replies, mood check-ins, and a personal dashboard.
 
 ## Run locally
 
-You need Node.js/npm and Python 3.10 or newer. Start the backend and frontend in separate terminals.
+Requirements: Python 3.10+ and Node.js/npm.
 
-### 1. Start the FastAPI backend
+### Start the FastAPI backend
+
+In PowerShell, from the project root:
 
 ```powershell
 cd backend
-python -m venv .venv
-.venv\Scripts\Activate.ps1
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-The API health endpoint is `http://127.0.0.1:8000/api/health`; interactive API docs are at `http://127.0.0.1:8000/docs`.
+The API is at `http://127.0.0.1:8000`; interactive API documentation is at `http://127.0.0.1:8000/docs`.
 
-### 2. Start the React frontend
+### Start the React frontend
 
-In a second terminal:
+In a second PowerShell terminal:
 
 ```powershell
 cd frontend
@@ -28,19 +30,23 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`). Set `VITE_API_URL` if the API runs at a different address.
+Open the local URL printed by Vite, usually `http://localhost:5173`. Set `VITE_API_URL` if the backend runs at a different address.
 
-## What works
+## Phase-I prototype areas
 
-- React single-page interface for Home, Talk it out, Mood check-in, Insights, and Privacy
-- Browser-local mood and chat history, memory toggle, and delete-data control
-- FastAPI health, static demo-resource, and chat endpoints
-- Explainable, rules-based coping suggestions and a prototype crisis phrase check
-- Crisis-support screen, breathing pause, and responsive layout
+- **User login:** Create an account and sign in to the local API. Passwords are stored as PBKDF2 hashes.
+- **Chatbot:** Multi-turn conversations are saved per account. Replies are deterministic template responses.
+- **RAG-style retrieval:** The API ranks a small demo knowledge catalogue by keyword overlap and includes retrieved passages in the response. It does not use embeddings, FAISS, or an LLM.
+- **Long-term memory:** Users can save, review, and delete memory notes. With the consent toggle enabled, the service checks saved notes and recent user messages for keyword overlap with a new message.
+- **Dashboard:** Mood check-ins, recent history, trend chart, and conversation counts are shown for the signed-in account.
 
-## Prototype limits
+## Planned work, not implemented
 
-The chat service uses deterministic rules and a small illustrative resource catalogue. It is not a trained model, live RAG, clinically validated risk classifier, or emergency service. The API does not save chat data; the browser stores chat and check-ins in local storage. Do not enter real sensitive information. The project is not a therapist, diagnostic tool, or replacement for professional care. No emergency contact is notified automatically.
+Independent emotion detection, crisis-risk classification and escalation, explainable rules-plus-ML technique selection, vector retrieval, model integration, held-out evaluation, and a user study are not implemented in this Phase-I prototype. The chat page states that crisis detection is unavailable. PsycheAI is not a therapist, diagnostic tool, or emergency service. Do not use it with real sensitive information.
+
+## Local data and security limits
+
+The backend creates `backend/psycheai.db` and stores account, check-in, memory, and conversation data on the machine running the API. The database is not encrypted, and this local prototype is not production-hardened. Use a demo password. No data is sent to a hosted AI service, and no emergency contact is notified.
 
 The India emergency number 112 is listed by the [Ministry of Home Affairs Emergency Response Support System](https://www.mha.gov.in/emergency-response-support-system-erss).
 
