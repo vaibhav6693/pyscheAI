@@ -1,0 +1,51 @@
+[
+  {
+    "id": "notice-and-name",
+    "title": "Notice and name",
+    "category": "Reflection",
+    "text": "Take a moment to notice what is present for you. If it feels useful, name the feeling in your own words without judging it.",
+    "tags": ["feelings", "emotion", "confused", "reflection", "present", "name"],
+    "source": "PsycheAI project demo resource catalogue"
+  },
+  {
+    "id": "grounding-pause",
+    "title": "A pause with your surroundings",
+    "category": "Mindfulness-inspired reflection",
+    "text": "If you would like, pause and notice a few details around you: a shape you can see, a surface you can feel, or a sound you can hear. You can stop at any time.",
+    "tags": ["anxious", "anxiety", "worry", "stress", "overwhelmed", "panic", "tense", "grounding", "pause"],
+    "source": "PsycheAI project demo resource catalogue"
+  },
+  {
+    "id": "thought-reflection",
+    "title": "Make room for another perspective",
+    "category": "CBT-inspired reflection",
+    "text": "You could write down a difficult thought, then ask what information supports it and what information might add another perspective. This is an optional reflection prompt, not a clinical assessment.",
+    "tags": ["thought", "thoughts", "should", "always", "never", "failure", "stupid", "worthless", "perspective", "cbt"],
+    "source": "PsycheAI project demo resource catalogue"
+  },
+  {
+    "id": "small-next-step",
+    "title": "One small next step",
+    "category": "Everyday coping reflection",
+    "text": "When a situation feels heavy, you might consider one small, manageable action for the next few minutes. It is okay if the best next step is to pause or ask someone you trust for support.",
+    "tags": ["sad", "low", "lonely", "tired", "empty", "down", "stuck", "small", "step", "action"],
+    "source": "PsycheAI project demo resource catalogue"
+  },
+  {
+    "id": "trusted-support",
+    "title": "Consider reaching out",
+    "category": "Social support reflection",
+    "text": "If there is someone you trust, you might let them know you could use company or a listening ear. You decide what to share and when.",
+    "tags": ["alone", "lonely", "support", "friend", "family", "talk", "company", "reach"],
+    "source": "PsycheAI project demo resource catalogue"
+  },
+  {
+    "id": "pause-before-responding",
+    "title": "Pause before responding",
+    "category": "DBT-inspired reflection",
+    "text": "If it feels safe, you could take a brief pause before responding to a difficult moment. Notice what matters to you and choose whether you want to act now or revisit it later.",
+    "tags": ["angry", "anger", "frustrated", "conflict", "argument", "upset", "pause", "dbt"],
+    "source": "PsycheAI project demo resource catalogue"
+  }
+]
+
