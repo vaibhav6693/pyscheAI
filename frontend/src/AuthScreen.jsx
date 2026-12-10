@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { api, TOKEN_KEY } from './api.js';
 
 export default function AuthScreen({ onAuthenticated }) {
@@ -39,4 +39,3 @@ export default function AuthScreen({ onAuthenticated }) {
     <aside className="auth-art"><span className="auth-art-star">✳</span><div className="auth-art-orb" /><div className="auth-art-leaf" /><p>Start where you are.<br />Take it one small step at a time.</p></aside>
   </main>;
 }
-
