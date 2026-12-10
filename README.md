@@ -1,22 +1,46 @@
 # PsycheAI
 
-A responsive frontend prototype for preliminary mental-health support, mood check-ins, and reflection.
+A responsive React and FastAPI prototype for preliminary mental-health support, mood check-ins, and reflection.
 
 ## Run locally
 
-This is a static HTML, CSS, and JavaScript project with no build step. Open `index.html` in a browser, or serve this folder with any static web server.
+You need Node.js/npm and Python 3.10 or newer. Start the backend and frontend in separate terminals.
 
-## Included in this prototype
+### 1. Start the FastAPI backend
 
-- Home, conversation, mood check-in, insights, and privacy views
-- Browser-local mood and conversation history
-- Rules-based demo responses and a prototype crisis phrase check
-- A breathing pause and explainable coping-technique categories
-- A crisis screen that does not contact anyone automatically
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn main:app --reload --host 127.0.0.1 --port 8000
+```
 
-## Prototype limitations
+The API health endpoint is `http://127.0.0.1:8000/api/health`; interactive API docs are at `http://127.0.0.1:8000/docs`.
 
-This project does not include a trained language model, live RAG service, clinically validated risk classifier, backend, account system, or formal evaluation. Responses and crisis detection are demo behavior only. The site is not a therapist, diagnostic tool, or emergency service. Do not enter real sensitive information into this prototype.
+### 2. Start the React frontend
+
+In a second terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite (usually `http://localhost:5173`). Set `VITE_API_URL` if the API runs at a different address.
+
+## What works
+
+- React single-page interface for Home, Talk it out, Mood check-in, Insights, and Privacy
+- Browser-local mood and chat history, memory toggle, and delete-data control
+- FastAPI health, static demo-resource, and chat endpoints
+- Explainable, rules-based coping suggestions and a prototype crisis phrase check
+- Crisis-support screen, breathing pause, and responsive layout
+
+## Prototype limits
+
+The chat service uses deterministic rules and a small illustrative resource catalogue. It is not a trained model, live RAG, clinically validated risk classifier, or emergency service. The API does not save chat data; the browser stores chat and check-ins in local storage. Do not enter real sensitive information. The project is not a therapist, diagnostic tool, or replacement for professional care. No emergency contact is notified automatically.
 
 The India emergency number 112 is listed by the [Ministry of Home Affairs Emergency Response Support System](https://www.mha.gov.in/emergency-response-support-system-erss).
 
