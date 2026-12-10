@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import AuthScreen from './AuthScreen.jsx';
 import { api, TOKEN_KEY } from './api.js';
 
@@ -190,4 +190,3 @@ export default function App() {
     {toast && <div className="toast show" role="status" aria-live="polite">{toast}</div>}
   </div>;
 }
-
